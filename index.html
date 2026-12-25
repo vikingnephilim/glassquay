@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glassquay: your apps, in docks you arrange yourself</title>
+<meta name="description" content="A free launcher for Windows and Linux. Put your apps in docks you arrange yourself, with an optional bar in place of your own.">
+<meta property="og:title" content="Glassquay">
+<meta property="og:description" content="Your apps, in docks you arrange yourself. Free for Windows and Linux.">
+<meta property="og:image" content="https://vikingnephilim.github.io/glassquay/pictures/docks-navy-and-gold.png">
+<link rel="icon" href="favicon.ico">
+<style>
+:root{--back:#141a29;--box:#1f283c;--text:#fff;--dim:#bcc5d6;--accent:#e8be5a;--on:#1b1503;--top:#1c3563;--low:#12244a}
+:root[data-look=graphite]{--back:#161618;--box:#242428;--dim:#c0c3c9;--accent:#4cc2ff;--on:#00121c;--top:#2b2b2f;--low:#1b1b1e}
+:root[data-look=daylight]{--back:#eef1f5;--box:#fff;--text:#1d2430;--dim:#4b5566;--accent:#2563eb;--on:#fff;--top:#fff;--low:#e6eaf0}
+:root[data-look=forest]{--back:#131b16;--box:#202c25;--text:#f2f7f3;--dim:#b8c9bd;--accent:#8fd19e;--on:#08170c;--top:#1f4d38;--low:#123024}
+:root[data-look=burgundy]{--back:#1b1214;--box:#2e1f26;--dim:#d3bfc4;--accent:#f0b7a4;--on:#260d08;--top:#5c1a2e;--low:#380f1c}
+:root[data-look=violet-dusk]{--back:#161322;--box:#252037;--dim:#c5bfd9;--accent:#c4a7ff;--on:#140a2b;--top:#3d2f72;--low:#221a45}
+*{box-sizing:border-box}
+body{margin:0;background:var(--back);color:var(--text);font:17px/1.55 "Segoe UI",system-ui,"Noto Sans",sans-serif}
+@media(prefers-reduced-motion:no-preference){body,.hero,.box,.go,header{transition:background-color .25s,color .25s,border-color .25s}}
+a{color:var(--accent)}
+.in{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(var(--top),var(--low));border-bottom:2px solid var(--accent);padding:28px 0 44px}
+.name{display:flex;align-items:center;gap:12px;font-weight:600;font-size:20px}
+.name img{width:36px;height:36px}
+.name span{font-size:14px;font-weight:400;color:var(--dim)}
+h1{font-size:clamp(32px,5.4vw,54px);line-height:1.1;letter-spacing:-.02em;margin:40px 0 14px;max-width:17ch;text-wrap:balance}
+.lead{max-width:56ch;margin:0 0 24px;font-size:19px}
+.gets{display:flex;flex-wrap:wrap;gap:12px}
+.go{display:inline-block;background:var(--accent);color:var(--on);text-decoration:none;border-radius:8px;padding:12px 20px;font-weight:600;border:2px solid var(--accent)}
+.go small{display:block;font-weight:400;font-size:14px}
+.go:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.shot{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 12px 36px #0007}
+.looks{margin:36px 0 0}
+.looks fieldset{border:0;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.looks legend{padding:0;margin-bottom:6px}
+.looks label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.looks input{width:20px;height:20px;accent-color:var(--accent);margin:0}
+section{padding:52px 0 0}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.box{background:var(--box);border-radius:12px;padding:22px 24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+ol,ul{padding-left:1.3em;margin:0 0 12px}li{margin:0 0 6px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid color-mix(in srgb,var(--text) 18%,transparent);vertical-align:top}
+.wide{overflow-x:auto}
+footer{margin-top:56px;padding:24px 0 40px;border-top:1px solid color-mix(in srgb,var(--text) 18%,transparent);color:var(--dim)}
+@media(max-width:760px){.pair,.two{grid-template-columns:1fr}.hero{padding-top:20px}h1{margin-top:28px}}
+</style>
+<div class="hero"><div class="in">
+  <div class="name"><img src="pictures/icon.png" alt=""> Glassquay <span>1.0 beta 1</span></div>
+  <h1>Your apps, in docks you arrange yourself</h1>
+  <p class="lead">Glassquay is a free launcher for Windows and Linux. Sort your apps, folders and websites into named docks, and use its bar in place of your own if you like.</p>
+  <div class="gets">
+    <a class="go" href="https://github.com/vikingnephilim/glassquay/releases/download/v1.0-beta.1/Glassquay.zip">Download for Windows<small>Windows 11, under 0.1 MB</small></a>
+    <a class="go" href="https://github.com/vikingnephilim/glassquay/releases/download/v1.0-beta.1/Glassquay-Linux.tar.gz">Download for Linux<small>Intel and AMD, 43 MB</small></a>
+  </div>
+  <div class="looks">
+    <img class="shot" id="docks" src="pictures/docks-navy-and-gold.png" width="1040" height="307" alt="Glassquay's docks open on Windows: six named groups of app icons on glass tiles, two with a red number for waiting notifications">
+    <fieldset><legend>Try its six looks on this page:</legend>
+      <label><input type="radio" name="look" value="navy-and-gold" checked> Navy and gold</label>
+      <label><input type="radio" name="look" value="graphite"> Graphite</label>
+      <label><input type="radio" name="look" value="daylight"> Daylight</label>
+      <label><input type="radio" name="look" value="forest"> Forest</label>
+      <label><input type="radio" name="look" value="burgundy"> Burgundy</label>
+      <label><input type="radio" name="look" value="violet-dusk"> Violet dusk</label>
+    </fieldset>
+  </div>
+</div></div>
+<main class="in">
+  <section class="pair">
+    <div><h2>Only what you put there</h2>
+    <p>Drag icons where you want them, name your own categories, and add programs, files, folders or websites. Newly installed apps wait at the top until you file or dismiss them.</p>
+    <p>Every icon gets a glass tile in its own colours. You can change every colour, save your theme and send it to a friend.</p></div>
+    <img class="shot" src="pictures/desktop.png" width="1280" height="800" loading="lazy" alt="The docks and bar on a Linux desktop, over an open file window">
+  </section>
+  <section class="pair">
+    <img class="shot" src="pictures/preview.png" width="1280" height="800" loading="lazy" alt="The mouse on an app in the bar, with a small picture of its open window above it">
+    <div><h2>A bar, if you want one</h2>
+    <p>Pin apps, see a picture of each open window, and spot a red number when an app has notifications waiting. Clock, sound, network and power are there too.</p>
+    <p>Your own bar is only hidden. It comes back whenever Glassquay closes.</p></div>
+  </section>
+  <section><h2>Getting started</h2>
+    <div class="two">
+      <div class="box"><h3>Windows</h3><ol>
+        <li>Right-click the zip and choose Extract All. Keep the folder somewhere permanent, such as Documents.</li>
+        <li>Open the folder and double-click Glassquay.</li>
+        <li>Windows will probably say "Windows protected your PC", because this beta is not signed. If you are happy to go on, click More info, then Run anyway.</li>
+        <li>Three short steps set it up.</li></ol>
+        <p>If Smart App Control blocks it, please leave that protection on. Glassquay cannot run on your PC yet.</p></div>
+      <div class="box"><h3>Linux</h3><ol>
+        <li>Right-click the download and choose Extract. Keep the folder somewhere permanent.</li>
+        <li>Open the folder and double-click Glassquay, or right-click it and choose Run.</li>
+        <li>Three short steps set it up.</li></ol>
+        <p>If neither works, open a terminal in the folder and type <code>./Glassquay</code></p></div>
+    </div>
+  </section>
+  <section><h2>What has been tried</h2>
+    <p>This is a first public version and may have faults. These are the systems it has been tried on so far.</p>
+    <div class="wide"><table>
+      <tr><th>System</th><th>What you get</th><th>Tried on</th></tr>
+      <tr><td>Windows 11</td><td>Docks and bar</td><td>One real PC</td></tr>
+      <tr><td>Windows 10</td><td>Docks and bar</td><td>Not tried yet</td></tr>
+      <tr><td>KDE Plasma</td><td>Docks and bar</td><td>Virtual machine</td></tr>
+      <tr><td>Cinnamon, Xfce, MATE</td><td>Docks, and the bar in X11 sessions</td><td>Virtual machine</td></tr>
+      <tr><td>Ubuntu's own desktop (GNOME)</td><td>Docks only</td><td>Virtual machine</td></tr>
+    </table></div>
+  </section>
+  <section class="two">
+    <div><h2>Private</h2>
+    <p>Glassquay sends nothing anywhere. Your lists and settings stay on your computer. For the red numbers it notes which app sent each notification and when, never what it says.</p></div>
+    <div><h2>Found a problem?</h2>
+    <p><a href="https://github.com/vikingnephilim/glassquay/issues">Report it on GitHub</a>. You need a free account, and reports are public, so please leave out anything private.</p></div>
+  </section>
+</main>
+<footer class="in">
+  <p>Made by Viking Nephilim. Free to use at home and at work; the terms are in the download. <a href="https://github.com/vikingnephilim/glassquay/releases">All versions and checksums</a></p>
+</footer>
+<script>
+document.querySelectorAll('[name=look]').forEach(function(r){
+  r.addEventListener('change',function(){
+    document.documentElement.dataset.look=r.value;
+    document.getElementById('docks').src='pictures/docks-'+r.value+'.png';
+  });
+  r.checked=r.value==='navy-and-gold';
+});
+</script>
+</html>
